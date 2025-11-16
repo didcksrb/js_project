@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>Emotion Music App</title>
+
+  <style>
+    body { 
+      font-family: Arial; 
+      padding: 20px; 
+    }
+
+    #loginBtn {
+      float: right;
+      padding: 8px 14px;
+      cursor: pointer;
+    }
+
+    /* 감정 버튼 */
+    .emotion-container {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .emotion-btn {
+      padding: 12px 18px;
+      font-size: 18px;
+      cursor: pointer;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      background: #f7f7f7;
+      transition: 0.2s;
+    }
+
+    .emotion-btn:hover {
+      background: #e6e6e6;
+    }
+
+    #app {
+      margin-top: 30px;
+    }
+    .playlist-container {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.playlist-item {
+  display: flex;
+  align-items: center;
+  background: #f5f5f5;
+  padding: 12px;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+
+.thumbnail {
+  width: 120px;
+  height: 70px;
+  background: #ddd;
+  border-radius: 8px;
+  margin-right: 14px;
+}
+
+.song-title {
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.song-artist {
+  font-size: 14px;
+  color: #666;
+}
+
+.add-btn, .del-btn, .view-mylist, .back-btn {
+  margin-left: auto;
+  padding: 6px 12px;
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  background: #0078ff;
+  color: white;
+}
+
+.del-btn {
+  background: #ff4d4d;
+}
+
+.back-btn {
+  margin-top: 16px;
+}
+
+  </style>
+</head>
+
+<body>
+
+  <!-- 로그인 버튼 -->
+  <button id="loginBtn">로그인</button>
+
+  <!-- 감정 선택 버튼 -->
+  <div class="emotion-container">
+    <button class="emotion-btn" data-emotion="happy">😊 행복</button>
+    <button class="emotion-btn" data-emotion="sad">😢 슬픔</button>
+    <button class="emotion-btn" data-emotion="angry">😡 분노</button>
+    <button class="emotion-btn" data-emotion="calm">😌 편안함</button>
+  </div>
+
+  <!-- 재생목록이 출력되는 영역 -->
+  <div id="app"></div>
+
+  <!-- JS 연결 -->
+  <script src="script.js"></script>
+
+  <!-- 감정 버튼 이벤트 (JS파일이 적용되기 위해서) -->
+  <script>
+    document.querySelectorAll('.emotion-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedEmotion = btn.dataset.emotion;   // 감정 변경
+        renderPlaylistPage(selectedEmotion);      // 재생목록 다시 로드
+      });
+    });
+  </script>
+
+</body>
+</html>
+

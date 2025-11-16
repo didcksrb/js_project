@@ -1,0 +1,73 @@
+/* 재생목록 카드 전체 */
+.playlist-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  background: #fafafa;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: 0.2s;
+}
+
+.playlist-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* 썸네일 박스 */
+.thumbnail {
+  width: 70px;
+  height: 70px;
+  background: #ddd;
+  border-radius: 8px;
+}
+
+/* 제목/가수 텍스트 */
+.song-info {
+  flex: 1;
+}
+
+.song-title {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.song-artist {
+  font-size: 14px;
+  color: #666;
+}
+
+/* 버튼 스타일 */
+.add-btn,
+.del-btn {
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #ff4f4f;
+  color: white;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.add-btn:hover,
+.del-btn:hover {
+  background: #e33a3a;
+}
+
+#myListBtn, #backBtn {
+  margin-top: 15px;
+  padding: 10px 16px;
+  border: none;
+  background: #0077ff;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+#myListBtn:hover, #backBtn:hover {
+  background: #0059c4;
+}
